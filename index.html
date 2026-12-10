@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08111f">
+  <meta name="description" content="Lumen Loop is a calm, clever light-routing puzzle. Rotate mirrors, guide the beam, and solve each board.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Lumen Loop — Guide the light</title>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Lumen Loop home"><span class="brand-mark">✳</span><span>LUMEN<span class="brand-light">LOOP</span></span></a>
+      <div class="top-actions">
+        <button class="icon-button" id="soundButton" type="button" aria-label="Turn sound off" title="Sound on">♫</button>
+        <button class="icon-button" id="helpButton" type="button" aria-label="How to play" title="How to play">?</button>
+      </div>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">A LITTLE PUZZLE OF LIGHT</p>
+      <h1>Make the <span>connection.</span></h1>
+      <p class="subtitle">Turn the mirrors. Find the path. Light up the receiver.</p>
+    </section>
+
+    <section class="game-panel" aria-label="Puzzle game">
+      <div class="level-row">
+        <div><span class="muted-label">CURRENT PUZZLE</span><h2 id="levelName">01 / First reflection</h2></div>
+        <div class="level-progress" id="levelProgress" aria-label="Level progress">1 / 3</div>
+      </div>
+      <div class="stats-row">
+        <div class="stat"><span class="muted-label">MOVES</span><strong id="moves">0</strong></div>
+        <div class="stat"><span class="muted-label">BEST</span><strong id="best">—</strong></div>
+        <div class="stat"><span class="muted-label">STARS</span><strong id="stars">☆☆☆</strong></div>
+      </div>
+      <div class="board-wrap">
+        <div class="board" id="board" role="group" aria-label="Six by six mirror puzzle"></div>
+        <svg class="beam-layer" id="beamLayer" viewBox="0 0 600 600" aria-hidden="true">
+          <polyline id="beamGlow" points="" />
+          <polyline id="beamLine" points="" />
+        </svg>
+      </div>
+      <p class="status" id="status" aria-live="polite">The light is waiting. Rotate a mirror to begin.</p>
+      <div class="controls">
+        <button class="secondary-button" id="resetButton" type="button">↺ Reset</button>
+        <button class="secondary-button" id="hintButton" type="button">✧ Hint</button>
+        <button class="primary-button" id="nextButton" type="button" hidden>Next puzzle <span>→</span></button>
+      </div>
+    </section>
+
+    <footer class="footer"><span>THINK IN ANGLES. TRUST THE LIGHT.</span><span>MADE BY KING ACE HIMSELF</span></footer>
+  </main>
+
+  <dialog id="helpDialog" class="help-dialog">
+    <button class="dialog-close" id="closeHelp" type="button" aria-label="Close instructions">×</button>
+    <p class="eyebrow">HOW TO PLAY</p>
+    <h2>One beam. One destination.</h2>
+    <p>Tap a mirror to turn it 90°. Guide the light from the glowing source to the receiver. A mirror can send the beam in a new direction.</p>
+    <div class="legend"><span class="legend-source">◉</span> Light source <span class="legend-target">✦</span> Receiver <span class="legend-mirror">／</span> Rotatable mirror</div>
+    <p class="dialog-note">Fewer moves earn more stars. Your progress is saved on this device.</p>
+    <button class="primary-button full-button" id="gotIt" type="button">Got it</button>
+  </dialog>
+  <script src="./game.js" defer></script>
+</body>
+</html>
