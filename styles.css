@@ -11,7 +11,6 @@ body::before{background-image:radial-gradient(1px 1px at 7% 18%,#d8edff 98%,tran
 body::after{background:radial-gradient(ellipse at 18% 24%,#536dff16,transparent 34%),radial-gradient(ellipse at 82% 58%,#2be1ed12,transparent 36%),radial-gradient(ellipse at 58% 92%,#9672ff12,transparent 32%);filter:blur(20px);opacity:.8;animation:nebulaBreathe 16s ease-in-out infinite alternate}
 .ambient{opacity:.22;filter:blur(88px);animation:cosmicFloat 22s ease-in-out infinite alternate}
 .ambient-two{animation-delay:-9s}
-.game-panel,.board-frame,.level-strip{backdrop-filter:blur(5px)}
 .cell.beam{box-shadow:inset 0 0 18px #72e7f329,0 0 8px #4cd8ef13}
 .win-dialog[open]{animation:arrivalGlow .55s ease-out}
 @keyframes starDrift{from{transform:translate3d(0,0,0)}to{transform:translate3d(2.5%,-2%,0)}}
