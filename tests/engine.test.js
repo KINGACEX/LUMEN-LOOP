@@ -28,3 +28,9 @@ test('beam terminates safely when it exits the board', () => {
   assert.equal(result.hitTarget, false);
   assert.equal(result.loop, false);
 });
+
+test('the expanded journey contains eight standard and eight advanced puzzles', () => {
+  assert.equal(LEVELS.length, 16);
+  assert.equal(LEVELS.filter(level => level.size === 7).length, 8);
+  assert.ok(LEVELS.slice(8).every(level => level.mirrors.length >= 6));
+});
