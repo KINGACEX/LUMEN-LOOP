@@ -37,7 +37,8 @@ src/main.js         UI, input, local saves and Web Audio effects
 sw.js               Offline application cache
 manifest.json       Installable web app metadata
 icons/icon.svg      Original vector app icon
-tests/engine.test.js Automated puzzle-logic tests
+tests/engine.test.js Automated mirror and beam-logic tests
+tests/ui-smoke.test.js UI boot, hint, mirror-tap, win, and progression smoke tests
 ```
 
 ## Privacy
