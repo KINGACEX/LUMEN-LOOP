@@ -28,7 +28,7 @@ await import('../src/main.js');
 
 test('game boots with a 6x6 board and only the first level unlocked', () => {
   assert.equal(elements.board.children.length, 36);
-  assert.equal(elements.levelButtons.children.length, 8);
+  assert.equal(elements.levelButtons.children.length, 16);
   assert.equal(elements.levelButtons.children[0].disabled, false);
   assert.equal(elements.levelButtons.children[1].disabled, true);
   assert.equal(elements.levelName.textContent, 'First Light');
