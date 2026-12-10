@@ -51,7 +51,7 @@
       const cell=document.createElement("button");
       cell.type="button"; cell.className="cell"; cell.tabIndex=mirror&&!solved?0:-1;
       if(mirror) {
-        cell.classList.add("mirror"); cell.textContent=mirror.dir===" / " ? "/" : mirror.dir;
+        cell.classList.add("mirror"); cell.textContent=mirror.dir;
         cell.setAttribute("aria-label","Mirror at row "+(y+1)+", column "+(x+1)+". Tap to rotate.");
         cell.addEventListener("click",()=>rotate(mirror));
       } else if(x===data.source[0]&&y===data.source[1]) {
