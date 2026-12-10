@@ -125,7 +125,7 @@ export const LEVELS = [
       { x: 6, y: 5, solution: '/', initial: '\\' },
       { x: 4, y: 5, solution: '\\', initial: '/' },
       { x: 0, y: 2, solution: '/', initial: '\\' },
-      { x: 4, y: 4, solution: '\\', initial: '/' }
+      { x: 3, y: 4, solution: '\\', initial: '/' }
     ],
     hint: 'East, north, east, south, west. The final turn points toward the crystal.'
   },
