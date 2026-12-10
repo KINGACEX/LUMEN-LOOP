@@ -3,3 +3,19 @@
 @media(min-width:620px){.app-shell{padding-top:30px}.intro-row{padding-top:44px}.game-panel{padding:23px}.board-frame{padding:16px}.board{gap:7px}.cell{border-radius:11px}.level-buttons{gap:10px}}
 @media(max-width:390px){.app-shell{width:calc(100% - 20px)}.game-panel{padding:13px}.board-frame{padding:9px}.board{gap:4px}.cell{border-radius:7px}.level-buttons{gap:5px}.level-button{border-radius:8px}.board-legend{gap:12px}.secondary-button,.hint-button{padding:0 10px}}
 @media(prefers-reduced-motion:no-preference){.cell.beam:before{animation:beamPulse 1.7s ease-in-out infinite alternate}.level-orb{animation:orbFloat 5s ease-in-out infinite}@keyframes beamPulse{from{opacity:.6;transform:scale(.8)}to{opacity:1;transform:scale(1.25)}}@keyframes orbFloat{50%{transform:translateY(-4px)}}}
+
+
+/* Cosmic field: layered stars and slow, low-cost ambient drift. */
+body::before,body::after{content:"";position:fixed;inset:-12%;pointer-events:none;z-index:0;will-change:transform;opacity:.42}
+body::before{background-image:radial-gradient(1px 1px at 7% 18%,#d8edff 98%,transparent),radial-gradient(1px 1px at 19% 72%,#b9d9ff 98%,transparent),radial-gradient(1.5px 1.5px at 31% 38%,#ffffff 98%,transparent),radial-gradient(1px 1px at 48% 12%,#c6d8ff 98%,transparent),radial-gradient(1px 1px at 63% 64%,#e0f5ff 98%,transparent),radial-gradient(1.5px 1.5px at 78% 29%,#d2c9ff 98%,transparent),radial-gradient(1px 1px at 91% 81%,#b9eaff 98%,transparent);background-size:420px 360px;animation:starDrift 48s linear infinite}
+body::after{background:radial-gradient(ellipse at 18% 24%,#536dff16,transparent 34%),radial-gradient(ellipse at 82% 58%,#2be1ed12,transparent 36%),radial-gradient(ellipse at 58% 92%,#9672ff12,transparent 32%);filter:blur(20px);opacity:.8;animation:nebulaBreathe 16s ease-in-out infinite alternate}
+.ambient{opacity:.22;filter:blur(88px);animation:cosmicFloat 22s ease-in-out infinite alternate}
+.ambient-two{animation-delay:-9s}
+.game-panel,.board-frame,.level-strip{backdrop-filter:blur(5px)}
+.cell.beam{box-shadow:inset 0 0 18px #72e7f329,0 0 8px #4cd8ef13}
+.win-dialog[open]{animation:arrivalGlow .55s ease-out}
+@keyframes starDrift{from{transform:translate3d(0,0,0)}to{transform:translate3d(2.5%,-2%,0)}}
+@keyframes nebulaBreathe{from{transform:scale(1);opacity:.55}to{transform:scale(1.06);opacity:.9}}
+@keyframes cosmicFloat{from{transform:translate3d(0,-12px,0)}to{transform:translate3d(12px,18px,0)}}
+@keyframes arrivalGlow{0%{box-shadow:0 0 0 #73e8f300,0 25px 100px #000b}55%{box-shadow:0 0 48px #73e8f34d,0 25px 100px #000b}100%{box-shadow:0 0 0 #73e8f300,0 25px 100px #000b}}
+@media(prefers-reduced-motion:reduce){body::before,body::after,.ambient,.level-orb,.cell.beam:before,.win-dialog[open]{animation:none!important;will-change:auto}.ambient{filter:blur(55px)}}
