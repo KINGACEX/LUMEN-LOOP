@@ -1,0 +1,7 @@
+{
+  "name": "lumen-loop",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test", "check": "node --check src/engine.js && node --check src/levels.js && node --check src/main.js" }
+}

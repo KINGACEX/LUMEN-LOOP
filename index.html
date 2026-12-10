@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090d1b">
+  <meta name="description" content="A calm, clever light-routing puzzle. Rotate mirrors, guide the beam, and light every crystal.">
+  <title>Lumen Loop — Bend the light</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Lumen Loop home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span class="brand-copy"><strong>LUMEN<span>LOOP</span></strong><small>LIGHT THE WAY</small></span>
+      </a>
+      <div class="top-actions">
+        <div class="progress-pill" aria-label="Level progress"><span class="tiny-orb"></span><span id="progressText">1 / 8</span></div>
+        <button class="icon-button" id="soundButton" type="button" aria-label="Toggle sound" title="Toggle sound">♫</button>
+      </div>
+    </header>
+
+    <section class="intro-row">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-line"></span> OPTICAL PUZZLE SERIES</p>
+        <h1>Bend the <em>light.</em></h1>
+        <p class="intro-copy">Rotate the mirrors. Find the path. Wake the crystal.</p>
+      </div>
+      <div class="level-orb" aria-hidden="true"><span>✦</span></div>
+    </section>
+
+    <section class="game-panel" aria-label="Puzzle game">
+      <div class="level-heading">
+        <div>
+          <div class="level-kicker">CURRENT CHALLENGE <span id="levelNumber">01</span></div>
+          <h2 id="levelName">First Light</h2>
+          <p id="levelSubtitle">Learn to bend the beam.</p>
+        </div>
+        <div class="moves-counter"><strong id="moveCount">00</strong><span>MOVES</span></div>
+      </div>
+
+      <div class="board-frame">
+        <div class="board-topline"><span><i class="status-dot"></i> LIGHT PATH</span><span id="beamStatus">BEAM UNALIGNED</span></div>
+        <div id="board" class="board" role="group" aria-label="Six by six mirror puzzle grid"></div>
+        <div class="board-legend"><span><i class="legend-source"></i> SOURCE</span><span><i class="legend-mirror">／</i> MIRROR</span><span><i class="legend-target">✧</i> CRYSTAL</span></div>
+      </div>
+
+      <div class="control-row">
+        <button class="secondary-button" id="resetButton" type="button"><span>↺</span> RESET</button>
+        <button class="hint-button" id="hintButton" type="button"><span>✧</span> NEED A HINT?</button>
+      </div>
+      <p class="hint-text" id="hintText" hidden></p>
+      <div class="instruction"><span class="instruction-icon">◎</span><span>Tap any mirror to rotate it <b>90°</b>. Connect the beam to the crystal.</span></div>
+    </section>
+
+    <section class="level-strip" aria-label="Level selection">
+      <div class="strip-heading"><span>YOUR JOURNEY</span><span id="starTotal">0 / 24 STARS</span></div>
+      <div id="levelButtons" class="level-buttons"></div>
+    </section>
+
+    <footer><span>AN ORIGINAL PUZZLE BY <b>KING ACE HIMSELF</b></span><span>v1.0 · MADE TO PLAY ANYWHERE</span></footer>
+  </main>
+
+  <dialog id="winDialog" class="win-dialog">
+    <div class="win-spark">✦</div>
+    <p class="eyebrow">LIGHT RESTORED</p>
+    <h2 id="winTitle">Beautifully done.</h2>
+    <p id="winMessage">The beam found its way home.</p>
+    <div class="earned-stars" id="earnedStars" aria-label="Stars earned">★★★</div>
+    <button id="nextButton" class="primary-button" type="button">NEXT LEVEL <span>→</span></button>
+    <button id="replayButton" class="text-button" type="button">PLAY THIS LEVEL AGAIN</button>
+  </dialog>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
