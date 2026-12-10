@@ -2,13 +2,13 @@
 
 **Bend the light. Find the path. Wake the crystal.**
 
-Lumen Loop is an original, mobile-first optical puzzle game by **King Ace Himself**. Rotate mirrors by 90 degrees to guide a beam from its source to the crystal. Eight hand-designed levels introduce increasingly intricate routes.
+Lumen Loop is an original, mobile-first optical puzzle game by **King Ace Himself**. Rotate mirrors by 90 degrees to guide a beam from its source to the crystal. Sixteen hand-designed levels grow from simple reflections into longer routes, larger 7×7 boards, and decoy mirrors.
 
 ## Play
 
 Open `index.html` in a local static web server, or publish the repository with GitHub Pages. On a phone, tap a mirror to rotate it. Use **Reset** to restart a puzzle, **Need a hint?** for a route clue, and the sound control to mute or unmute the original synthesized effects.
 
-- 8 designed levels and unlockable progression
+- 16 designed levels and unlockable progression, including eight advanced 7×7 challenges
 - 1–3 stars per level based on move count
 - Progress and sound preference saved locally in the browser
 - Touch and mouse input; keyboard focus support
@@ -31,7 +31,7 @@ For local play, serve this directory over HTTP (service workers require a secure
 ```text
 index.html          App shell and accessible game layout
 styles.css          Responsive visual system
-src/levels.js       Eight authored puzzle layouts
+src/levels.js       Sixteen authored puzzle layouts
 src/engine.js       Deterministic beam and mirror logic
 src/main.js         UI, input, local saves and Web Audio effects
 sw.js               Offline application cache
