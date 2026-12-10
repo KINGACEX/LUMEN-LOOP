@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lumen-loop-v1';
+const CACHE_NAME = 'lumen-loop-v2';
 const APP_FILES = [
   './', './index.html', './styles.css', './manifest.json', './src/main.js',
   './src/engine.js', './src/levels.js', './icons/icon.svg'
