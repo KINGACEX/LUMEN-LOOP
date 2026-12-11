@@ -1,6 +1,6 @@
-const CACHE_NAME = 'lumen-loop-v2';
+const CACHE_NAME = 'lumen-loop-v3';
 const APP_FILES = [
-  './', './index.html', './styles.css', './manifest.json', './src/main.js',
+  './', './index.html', './styles.css?v=3', './manifest.json', './src/main.js',
   './src/engine.js', './src/levels.js', './icons/icon.svg'
 ];
 self.addEventListener('install', (event) => {
@@ -13,8 +13,21 @@ self.addEventListener('activate', (event) => {
 });
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
+  const refreshFirst = event.request.mode === 'navigate' || /\\.(?:css|js|html)$/.test(url.pathname);
+  if (refreshFirst) {
+    event.respondWith(fetch(event.request).then((response) => {
+      if (response.ok) {
+        const copy = response.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+      }
+      return response;
+    }).catch(() => caches.match(event.request).then((cached) => cached || caches.match('./index.html'))));
+    return;
+  }
   event.respondWith(caches.match(event.request).then((cached) => cached || fetch(event.request).then((response) => {
-    if (response.ok && new URL(event.request.url).origin === self.location.origin) {
+    if (response.ok) {
       const copy = response.clone();
       caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
     }
